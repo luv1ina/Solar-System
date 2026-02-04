@@ -1,0 +1,24 @@
+footer {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: var(--input-focus-border);
+    font-family: 'Schoolbell', cursive;
+}
+
+footer .github-link {
+    color: #8e4792;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+}
+
+footer .github-link:hover {
+    transform: rotate(-2deg) scale(1.1);
+}
+
+footer .heart {
+    color: #ff0000; 
+    font-family: 'Schoolbell', cursive;
+    animation: pulse 1.5s infinite;
+}

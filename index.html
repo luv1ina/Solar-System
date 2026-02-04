@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar system</title>
+    <script src="js/aframe.min.js"></script>
+</head>
+<body>
+<a-scene>
+
+    <a-assets>
+        <a-img id="stars" src="textures/8k_stars_milky_way.jpg"></a-img>
+        <a-img id="sun" src="textures/8k_sun.jpg"></a-img>
+        <a-img id="mercury" src="textures/2k_mercury.jpg"></a-img>
+        <a-img id="venus" src="textures/2k_venus_atmosphere.jpg"></a-img>
+        <a-img id="earth" src="textures/2k_earth.jpg"></a-img>
+        <a-img id="moon" src="textures/2k_moon.jpg"></a-img>
+        <a-img id="mars" src="textures/2k_mars.jpg"></a-img>
+        <a-img id="jupiter" src="textures/2k_jupiter.jpg"></a-img>
+        <a-img id="saturn" src="textures/2k_saturn.jpg"></a-img>
+        <a-img id="saturn_ring" src="textures/2k_saturn_ring.png"></a-img>
+        <a-img id="uranus" src="textures/2k_uranus.jpg"></a-img>
+        <a-img id="neptune" src="textures/2k_neptune.jpg"></a-img>
+        <a-asset-item id="asteroids" src="models/asteroids.gltf"></a-asset-item>
+        <audio id="ambience" src="media/space-ambience.mp3"></audio>
+    </a-assets>
+
+    <a-entity id="cameraRig" position="100 100 600">
+        <a-entity camera="" look-controls="" wasd-controls="acceleration: 600"></a-entity>
+    </a-entity>
+
+    <a-sky src="#stars" radius="1000"></a-sky>
+    <a-sphere src="#sun" radius="100" position="0 -20 0" segments-height="100" animation="property: rotation; to: 0 360 0; loop: true; dur: 70000; easing: linear;"></a-sphere>
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 12500; easing: linear"><a-sphere src="#mercury" radius="5" position="-85.82 -20 146.74" segments-height="100" animation="property: rotation; to: 0 360 0; loop: true; dur: 75000; easing: linear;"></a-sphere></a-entity>
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 25000; easing: linear"><a-sphere src="#venus" radius="10" position="-84.18 -20 -181.41" segments-height="100" animation="property: rotation; to: 0 360 0; loop: true; dir: reverse; dur: 90000; easing: linear;"></a-sphere></a-entity>
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 50000; easing: linear"><a-sphere src="#earth" radius="20" position="37.22 -20 267.44" segments-height="100" animation="property: rotation; to: 0 360 0; loop: true; dur: 50000; easing: linear;"><a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear"><a-sphere src="#moon" radius="2" position="25 0 0" segments-height="100" animation="property: rotation; to: 0 360 0; loop: true; dur: 65000; easing: linear;"></a-sphere></a-entity></a-sphere></a-entity>
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 70000; easing: linear"><a-sphere src="#mars" radius="15" position="-165.74 -20 -285.36" segments-height="100" animation="property: rotation; to: 0 360 0; loop: true; dur: 60000; easing: linear;"></a-sphere></a-entity>
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 180000; easing: linear">
+        <a-entity gltf-model="#asteroids" position="415.0 -20 0.0" scale="2.0 2.0 2.0" rotation="47 213 89"></a-entity>
+        <a-entity gltf-model="#asteroids" position="414.6 -20 13.6" scale="1.6 1.6 1.6" rotation="156 78 245"></a-entity>
+        <a-entity gltf-model="#asteroids" position="414.2 -20 27.1" scale="1.8 1.8 1.8" rotation="291 167 34"></a-entity>
+        <a-entity gltf-model="#asteroids" position="413.7 -20 40.7" scale="2.3 2.3 2.3" rotation="98 326 179"></a-entity>
+        <a-entity gltf-model="#asteroids" position="411.4 -20 53.7" scale="1.3 1.3 1.3" rotation="267 45 312"></a-entity>
+        <a-entity gltf-model="#asteroids" position="409.2 -20 67.2" scale="2.5 2.5 2.5" rotation="142 298 67"></a-entity>
+        <a-entity gltf-model="#asteroids" position="406.8 -20 80.6" scale="2.4 2.4 2.4" rotation="73 134 256"></a-entity>
+        <a-entity gltf-model="#asteroids" position="404.3 -20 94.0" scale="1.4 1.4 1.4" rotation="318 201 123"></a-entity>
+        <a-entity gltf-model="#asteroids" position="403.1 -20 107.5" scale="1.5 1.5 1.5" rotation="195 89 347"></a-entity>
+        <a-entity gltf-model="#asteroids" position="400.0 -20 120.9" scale="2.7 2.7 2.7" rotation="56 278 198"></a-entity>
+        <a-entity gltf-model="#asteroids" position="396.9 -20 134.3" scale="2.1 2.1 2.1" rotation="234 156 76"></a-entity>
+        <a-entity gltf-model="#asteroids" position="393.6 -20 147.5" scale="1.2 1.2 1.2" rotation="87 319 267"></a-entity>
+        <a-entity gltf-model="#asteroids" position="390.2 -20 160.8" scale="2.2 2.2 2.2" rotation="301 92 143"></a-entity>
+        <a-entity gltf-model="#asteroids" position="386.7 -20 173.9" scale="1.9 1.9 1.9" rotation="178 245 358"></a-entity>
+        <a-entity gltf-model="#asteroids" position="382.0 -20 186.9" scale="1.6 1.6 1.6" rotation="125 67 234"></a-entity>
+        <a-entity gltf-model="#asteroids" position="378.2 -20 199.8" scale="2.6 2.6 2.6" rotation="289 189 101"></a-entity>
+        <a-entity gltf-model="#asteroids" position="369.4 -20 207.5" scale="2.3 2.3 2.3" rotation="52 323 278"></a-entity>
+        <a-entity gltf-model="#asteroids" position="363.9 -20 219.1" scale="1.7 1.7 1.7" rotation="217 134 56"></a-entity>
+        <a-entity gltf-model="#asteroids" position="358.4 -20 230.7" scale="1.4 1.4 1.4" rotation="94 287 189"></a-entity>
+        <a-entity gltf-model="#asteroids" position="352.7 -20 242.1" scale="2.8 2.8 2.8" rotation="356 98 312"></a-entity>
+        <a-entity gltf-model="#asteroids" position="343.0 -20 253.4" scale="1.6 1.6 1.6" rotation="163 256 45"></a-entity>
+        <a-entity gltf-model="#asteroids" position="336.2 -20 264.5" scale="2.1 2.1 2.1" rotation="278 123 167"></a-entity>
+        <a-entity gltf-model="#asteroids" position="329.4 -20 275.5" scale="2.5 2.5 2.5" rotation="109 347 289"></a-entity>
+        <a-entity gltf-model="#asteroids" position="322.4 -20 286.3" scale="1.3 1.3 1.3" rotation="245 78 134"></a-entity>
+        <a-entity gltf-model="#asteroids" position="315.7 -20 293.5" scale="1.8 1.8 1.8" rotation="67 201 356"></a-entity>
+        <a-entity gltf-model="#asteroids" position="308.0 -20 305.9" scale="2.4 2.4 2.4" rotation="323 145 67"></a-entity>
+        <a-entity gltf-model="#asteroids" position="300.1 -20 312.4" scale="1.2 1.2 1.2" rotation="189 298 223"></a-entity>
+        <a-entity gltf-model="#asteroids" position="292.1 -20 321.5" scale="2.7 2.7 2.7" rotation="134 56 178"></a-entity>
+        <a-entity gltf-model="#asteroids" position="281.9 -20 330.6" scale="2.4 2.4 2.4" rotation="298 234 89"></a-entity>
+        <a-entity gltf-model="#asteroids" position="273.0 -20 339.3" scale="1.5 1.5 1.5" rotation="78 167 301"></a-entity>
+        <a-entity gltf-model="#asteroids" position="264.0 -20 347.8" scale="1.7 1.7 1.7" rotation="256 89 156"></a-entity>
+        <a-entity gltf-model="#asteroids" position="254.8 -20 356.1" scale="2.2 2.2 2.2" rotation="123 278 34"></a-entity>
+        <a-entity gltf-model="#asteroids" position="244.4 -20 360.3" scale="2.1 2.1 2.1" rotation="347 134 245"></a-entity>
+        <a-entity gltf-model="#asteroids" position="234.3 -20 366.8" scale="1.1 1.1 1.1" rotation="201 356 123"></a-entity>
+        <a-entity gltf-model="#asteroids" position="224.2 -20 373.4" scale="1.9 1.9 1.9" rotation="89 245 67"></a-entity>
+        <a-entity gltf-model="#asteroids" position="213.9 -20 379.3" scale="2.6 2.6 2.6" rotation="267 123 289"></a-entity>
+        <a-entity gltf-model="#asteroids" position="203.4 -20 385.2" scale="1.4 1.4 1.4" rotation="156 67 198"></a-entity>
+        <a-entity gltf-model="#asteroids" position="192.8 -20 390.4" scale="2.3 2.3 2.3" rotation="45 198 78"></a-entity>
+        <a-entity gltf-model="#asteroids" position="181.6 -20 395.6" scale="2.6 2.6 2.6" rotation="312 298 167"></a-entity>
+        <a-entity gltf-model="#asteroids" position="170.2 -20 400.2" scale="1.8 1.8 1.8" rotation="178 56 312"></a-entity>
+        <a-entity gltf-model="#asteroids" position="158.1 -20 403.8" scale="1.7 1.7 1.7" rotation="234 189 45"></a-entity>
+        <a-entity gltf-model="#asteroids" position="146.6 -20 407.3" scale="2.5 2.5 2.5" rotation="98 323 234"></a-entity>
+        <a-entity gltf-model="#asteroids" position="135.0 -20 410.7" scale="2.3 2.3 2.3" rotation="289 145 89"></a-entity>
+        <a-entity gltf-model="#asteroids" position="123.2 -20 413.4" scale="1.2 1.2 1.2" rotation="67 278 156"></a-entity>
+        <a-entity gltf-model="#asteroids" position="111.5 -20 415.9" scale="2.5 2.5 2.5" rotation="356 98 278"></a-entity>
+        <a-entity gltf-model="#asteroids" position="98.9 -20 417.9" scale="1.9 1.9 1.9" rotation="145 256 134"></a-entity>
+        <a-entity gltf-model="#asteroids" position="86.2 -20 419.8" scale="1.1 1.1 1.1" rotation="267 123 47"></a-entity>
+        <a-entity gltf-model="#asteroids" position="73.3 -20 421.0" scale="2.7 2.7 2.7" rotation="123 347 189"></a-entity>
+        <a-entity gltf-model="#asteroids" position="60.3 -20 422.1" scale="2.4 2.4 2.4" rotation="298 78 245"></a-entity>
+        <a-entity gltf-model="#asteroids" position="47.3 -20 422.6" scale="1.6 1.6 1.6" rotation="56 201 98"></a-entity>
+        <a-entity gltf-model="#asteroids" position="34.2 -20 423.0" scale="1.5 1.5 1.5" rotation="189 134 323"></a-entity>
+        <a-entity gltf-model="#asteroids" position="21.1 -20 422.8" scale="2.1 2.1 2.1" rotation="78 289 156"></a-entity>
+        <a-entity gltf-model="#asteroids" position="8.1 -20 421.9" scale="1.2 1.2 1.2" rotation="245 67 278"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-5.0 -20 420.5" scale="2.8 2.8 2.8" rotation="134 198 89"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-18.1 -20 418.6" scale="2.7 2.7 2.7" rotation="312 89 234"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-30.1 -20 416.3" scale="1.4 1.4 1.4" rotation="167 245 123"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-41.9 -20 413.9" scale="1.4 1.4 1.4" rotation="98 156 267"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-54.4 -20 410.5" scale="2.3 2.3 2.3" rotation="256 312 45"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-66.8 -20 407.0" scale="2.2 2.2 2.2" rotation="145 78 189"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-79.0 -20 403.2" scale="1.7 1.7 1.7" rotation="289 234 134"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-91.2 -20 399.4" scale="2.7 2.7 2.7" rotation="67 167 298"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-103.2 -20 394.6" scale="1.3 1.3 1.3" rotation="201 89 156"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-115.1 -20 389.7" scale="1.3 1.3 1.3" rotation="123 298 67"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-126.8 -20 384.2" scale="2.5 2.5 2.5" rotation="356 145 245"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-137.8 -20 378.8" scale="2.6 2.6 2.6" rotation="78 256 134"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-148.8 -20 372.4" scale="1.8 1.8 1.8" rotation="234 123 289"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-159.7 -20 366.0" scale="1.8 1.8 1.8" rotation="156 347 78"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-170.4 -20 359.1" scale="2.4 2.4 2.4" rotation="298 189 201"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-181.4 -20 352.0" scale="1.1 1.1 1.1" rotation="89 278 156"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-192.0 -20 344.0" scale="2.2 2.2 2.2" rotation="267 134 323"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-202.4 -20 336.0" scale="2.4 2.4 2.4" rotation="145 67 189"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-212.5 -20 327.2" scale="1.6 1.6 1.6" rotation="312 198 89"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-222.6 -20 318.3" scale="1.3 1.3 1.3" rotation="178 245 134"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-232.3 -20 308.7" scale="2.9 2.9 2.9" rotation="56 123 278"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-241.8 -20 299.1" scale="2.0 2.0 2.0" rotation="234 289 167"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-251.0 -20 288.8" scale="1.5 1.5 1.5" rotation="98 156 45"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-259.8 -20 278.5" scale="2.1 2.1 2.1" rotation="267 78 234"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-268.3 -20 267.7" scale="1.7 1.7 1.7" rotation="145 234 123"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-276.7 -20 256.8" scale="1.6 1.6 1.6" rotation="323 167 289"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-284.6 -20 245.4" scale="2.3 2.3 2.3" rotation="189 298 156"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-291.7 -20 235.8" scale="2.2 2.2 2.2" rotation="78 189 67"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-298.8 -20 224.2" scale="1.4 1.4 1.4" rotation="256 123 198"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-305.7 -20 212.6" scale="1.9 1.9 1.9" rotation="134 278 89"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-312.3 -20 200.3" scale="2.6 2.6 2.6" rotation="312 145 245"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-318.9 -20 187.9" scale="1.8 1.8 1.8" rotation="167 67 134"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-325.0 -20 175.1" scale="2.1 2.1 2.1" rotation="89 234 278"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-330.4 -20 162.3" scale="2.5 2.5 2.5" rotation="245 156 167"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-335.5 -20 149.3" scale="1.1 1.1 1.1" rotation="123 289 56"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-340.6 -20 136.4" scale="1.9 1.9 1.9" rotation="298 178 189"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-345.0 -20 123.0" scale="2.8 2.8 2.8" rotation="156 98 312"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-349.2 -20 109.5" scale="1.4 1.4 1.4" rotation="67 245 134"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-352.9 -20 95.8" scale="2.4 2.4 2.4" rotation="234 123 267"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-356.4 -20 82.1" scale="2.3 2.3 2.3" rotation="189 278 89"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-359.3 -20 68.2" scale="1.3 1.3 1.3" rotation="78 167 234"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-362.1 -20 54.2" scale="1.7 1.7 1.7" rotation="312 89 156"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-364.5 -20 40.1" scale="2.2 2.2 2.2" rotation="145 234 78"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-366.3 -20 25.9" scale="2.5 2.5 2.5" rotation="267 156 298"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-367.6 -20 11.7" scale="1.6 1.6 1.6" rotation="123 289 167"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-368.8 -20 -2.5" scale="1.2 1.2 1.2" rotation="289 134 89"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-369.5 -20 -16.7" scale="2.7 2.7 2.7" rotation="178 278 234"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-369.9 -20 -30.4" scale="1.5 1.5 1.5" rotation="98 189 156"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-369.7 -20 -44.6" scale="2.3 2.3 2.3" rotation="256 67 323"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-369.4 -20 -58.7" scale="2.8 2.8 2.8" rotation="134 198 189"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-368.5 -20 -72.8" scale="1.8 1.8 1.8" rotation="312 145 78"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-366.3 -20 -85.9" scale="1.6 1.6 1.6" rotation="189 289 245"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-364.0 -20 -99.6" scale="2.4 2.4 2.4" rotation="67 156 134"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-361.8 -20 -113.2" scale="2.1 2.1 2.1" rotation="245 78 267"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-359.1 -20 -126.7" scale="1.4 1.4 1.4" rotation="123 234 189"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-356.4 -20 -142.1" scale="2.4 2.4 2.4" rotation="298 167 89"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-352.8 -20 -155.9" scale="1.9 1.9 1.9" rotation="156 298 234"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-349.0 -20 -169.8" scale="1.3 1.3 1.3" rotation="89 145 156"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-344.9 -20 -183.2" scale="2.6 2.6 2.6" rotation="234 67 278"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-340.6 -20 -196.4" scale="2.8 2.8 2.8" rotation="178 189 134"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-335.3 -20 -209.5" scale="1.7 1.7 1.7" rotation="312 123 67"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-330.2 -20 -222.5" scale="1.8 1.8 1.8" rotation="145 278 189"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-324.6 -20 -235.2" scale="2.2 2.2 2.2" rotation="267 156 89"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-318.9 -20 -247.9" scale="1.7 1.7 1.7" rotation="98 289 234"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-312.1 -20 -260.2" scale="2.5 2.5 2.5" rotation="256 134 156"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-305.5 -20 -272.4" scale="2.6 2.6 2.6" rotation="189 78 298"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-298.6 -20 -284.2" scale="1.1 1.1 1.1" rotation="123 198 167"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-291.7 -20 -295.8" scale="1.2 1.2 1.2" rotation="298 145 89"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-284.4 -20 -307.1" scale="2.4 2.4 2.4" rotation="167 267 234"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-276.5 -20 -316.9" scale="1.9 1.9 1.9" rotation="89 189 156"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-268.1 -20 -327.7" scale="2.3 2.3 2.3" rotation="234 123 278"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-259.8 -20 -338.5" scale="2.6 2.6 2.6" rotation="156 289 134"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-250.8 -20 -348.9" scale="1.5 1.5 1.5" rotation="78 167 245"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-241.6 -20 -359.1" scale="1.4 1.4 1.4" rotation="312 98 189"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-232.1 -20 -368.7" scale="2.8 2.8 2.8" rotation="189 234 67"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-222.6 -20 -378.3" scale="2.3 2.3 2.3" rotation="145 156 298"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-212.3 -20 -387.3" scale="1.7 1.7 1.7" rotation="267 89 178"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-202.2 -20 -396.0" scale="2.0 2.0 2.0" rotation="123 245 134"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-191.8 -20 -404.1" scale="2.4 2.4 2.4" rotation="298 178 89"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-181.4 -20 -412.0" scale="1.3 1.3 1.3" rotation="156 123 234"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-170.2 -20 -420.2" scale="2.1 2.1 2.1" rotation="89 278 167"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-159.5 -20 -426.0" scale="2.5 2.5 2.5" rotation="234 167 123"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-148.6 -20 -432.4" scale="1.6 1.6 1.6" rotation="178 289 78"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-137.8 -20 -438.8" scale="1.7 1.7 1.7" rotation="312 134 189"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-126.6 -20 -444.3" scale="2.2 2.2 2.2" rotation="145 198 245"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-114.9 -20 -449.7" scale="1.1 1.1 1.1" rotation="267 89 156"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-103.0 -20 -454.6" scale="2.7 2.7 2.7" rotation="98 234 78"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-91.2 -20 -459.4" scale="2.0 2.0 2.0" rotation="256 156 298"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-79.0 -20 -463.2" scale="1.8 1.8 1.8" rotation="189 78 167"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-66.6 -20 -467.0" scale="2.4 2.4 2.4" rotation="123 298 89"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-54.2 -20 -470.5" scale="1.9 1.9 1.9" rotation="298 145 234"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-41.9 -20 -473.9" scale="2.5 2.5 2.5" rotation="167 267 156"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-29.9 -20 -476.4" scale="1.3 1.3 1.3" rotation="89 189 123"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-17.9 -20 -478.6" scale="1.6 1.6 1.6" rotation="234 123 278"></a-entity>
+        <a-entity gltf-model="#asteroids" position="-4.9 -20 -480.2" scale="2.3 2.3 2.3" rotation="156 289 134"></a-entity>
+        <a-entity gltf-model="#asteroids" position="8.1 -20 -481.9" scale="1.4 1.4 1.4" rotation="78 167 245"></a-entity>
+        <a-entity gltf-model="#asteroids" position="21.3 -20 -482.9" scale="2.6 2.6 2.6" rotation="312 98 189"></a-entity>
+        <a-entity gltf-model="#asteroids" position="34.4 -20 -483.0" scale="2.2 2.2 2.2" rotation="189 234 67"></a-entity>
+        <a-entity gltf-model="#asteroids" position="47.5 -20 -482.6" scale="1.7 1.7 1.7" rotation="145 156 298"></a-entity>
+        <a-entity gltf-model="#asteroids" position="60.3 -20 -482.1" scale="1.5 1.5 1.5" rotation="267 89 178"></a-entity>
+        <a-entity gltf-model="#asteroids" position="73.5 -20 -481.0" scale="2.8 2.8 2.8" rotation="123 245 134"></a-entity>
+        <a-entity gltf-model="#asteroids" position="86.4 -20 -479.8" scale="2.7 2.7 2.7" rotation="298 178 89"></a-entity>
+        <a-entity gltf-model="#asteroids" position="99.1 -20 -477.9" scale="1.2 1.2 1.2" rotation="156 123 234"></a-entity>
+        <a-entity gltf-model="#asteroids" position="111.5 -20 -475.9" scale="2.1 2.1 2.1" rotation="89 278 167"></a-entity>
+        <a-entity gltf-model="#asteroids" position="123.4 -20 -473.4" scale="1.9 1.9 1.9" rotation="234 167 123"></a-entity>
+        <a-entity gltf-model="#asteroids" position="135.2 -20 -470.7" scale="1.3 1.3 1.3" rotation="178 289 78"></a-entity>
+        <a-entity gltf-model="#asteroids" position="146.8 -20 -467.3" scale="2.4 2.4 2.4" rotation="312 134 189"></a-entity>
+        <a-entity gltf-model="#asteroids" position="158.1 -20 -463.8" scale="2.7 2.7 2.7" rotation="145 198 245"></a-entity>
+        <a-entity gltf-model="#asteroids" position="170.0 -20 -460.2" scale="1.6 1.6 1.6" rotation="267 89 156"></a-entity>
+        <a-entity gltf-model="#asteroids" position="181.8 -20 -455.6" scale="1.8 1.8 1.8" rotation="98 234 78"></a-entity>
+        <a-entity gltf-model="#asteroids" position="192.9 -20 -450.4" scale="2.5 2.5 2.5" rotation="256 156 298"></a-entity>
+        <a-entity gltf-model="#asteroids" position="203.4 -20 -445.2" scale="1.9 1.9 1.9" rotation="189 78 167"></a-entity>
+        <a-entity gltf-model="#asteroids" position="214.1 -20 -439.3" scale="1.1 1.1 1.1" rotation="123 298 89"></a-entity>
+        <a-entity gltf-model="#asteroids" position="224.4 -20 -433.4" scale="2.3 2.3 2.3" rotation="298 145 234"></a-entity>
+        <a-entity gltf-model="#asteroids" position="234.5 -20 -426.8" scale="2.7 2.7 2.7" rotation="167 267 156"></a-entity>
+        <a-entity gltf-model="#asteroids" position="244.4 -20 -420.3" scale="1.1 1.1 1.1" rotation="89 189 123"></a-entity>
+        <a-entity gltf-model="#asteroids" position="254.9 -20 -416.1" scale="1.4 1.4 1.4" rotation="234 123 278"></a-entity>
+        <a-entity gltf-model="#asteroids" position="264.2 -20 -407.8" scale="2.6 2.6 2.6" rotation="156 289 134"></a-entity>
+        <a-entity gltf-model="#asteroids" position="273.2 -20 -399.3" scale="2.2 2.2 2.2" rotation="78 167 245"></a-entity>
+        <a-entity gltf-model="#asteroids" position="281.9 -20 -390.6" scale="2.2 2.2 2.2" rotation="312 98 189"></a-entity>
+        <a-entity gltf-model="#asteroids" position="292.3 -20 -381.5" scale="1.8 1.8 1.8" rotation="189 234 67"></a-entity>
+        <a-entity gltf-model="#asteroids" position="300.3 -20 -372.4" scale="1.4 1.4 1.4" rotation="145 156 298"></a-entity>
+        <a-entity gltf-model="#asteroids" position="308.2 -20 -365.9" scale="2.3 2.3 2.3" rotation="267 89 178"></a-entity>
+        <a-entity gltf-model="#asteroids" position="315.7 -20 -353.5" scale="2.1 2.1 2.1" rotation="123 245 134"></a-entity>
+        <a-entity gltf-model="#asteroids" position="322.6 -20 -346.3" scale="1.5 1.5 1.5" rotation="298 178 89"></a-entity>
+        <a-entity gltf-model="#asteroids" position="329.6 -20 -335.5" scale="1.7 1.7 1.7" rotation="156 123 234"></a-entity>
+        <a-entity gltf-model="#asteroids" position="336.4 -20 -324.5" scale="2.4 2.4 2.4" rotation="89 278 167"></a-entity>
+        <a-entity gltf-model="#asteroids" position="343.0 -20 -313.4" scale="1.6 1.6 1.6" rotation="234 167 123"></a-entity>
+        <a-entity gltf-model="#asteroids" position="351.0 -20 -302.1" scale="2.8 2.8 2.8" rotation="178 289 78"></a-entity>
+        <a-entity gltf-model="#asteroids" position="358.6 -20 -290.7" scale="2.4 2.4 2.4" rotation="312 134 189"></a-entity>
+        <a-entity gltf-model="#asteroids" position="364.1 -20 -279.1" scale="1.3 1.3 1.3" rotation="145 198 245"></a-entity>
+        <a-entity gltf-model="#asteroids" position="369.4 -20 -267.5" scale="1.8 1.8 1.8" rotation="267 89 156"></a-entity>
+        <a-entity gltf-model="#asteroids" position="374.3 -20 -255.7" scale="2.1 2.1 2.1" rotation="98 234 78"></a-entity>
+        <a-entity gltf-model="#asteroids" position="382.2 -20 -246.9" scale="2.5 2.5 2.5" rotation="256 156 298"></a-entity>
+        <a-entity gltf-model="#asteroids" position="386.9 -20 -233.9" scale="1.9 1.9 1.9" rotation="189 78 167"></a-entity>
+        <a-entity gltf-model="#asteroids" position="390.2 -20 -220.8" scale="2.4 2.4 2.4" rotation="123 298 89"></a-entity>
+        <a-entity gltf-model="#asteroids" position="393.8 -20 -207.5" scale="1.7 1.7 1.7" rotation="298 145 234"></a-entity>
+        <a-entity gltf-model="#asteroids" position="397.1 -20 -194.3" scale="1.2 1.2 1.2" rotation="167 267 156"></a-entity>
+        <a-entity gltf-model="#asteroids" position="400.2 -20 -180.9" scale="2.6 2.6 2.6" rotation="89 189 123"></a-entity>
+        <a-entity gltf-model="#asteroids" position="402.8 -20 -167.2" scale="1.4 1.4 1.4" rotation="234 123 278"></a-entity>
+        <a-entity gltf-model="#asteroids" position="405.2 -20 -153.4" scale="2.2 2.2 2.2" rotation="156 289 134"></a-entity>
+        <a-entity gltf-model="#asteroids" position="407.4 -20 -139.5" scale="1.7 1.7 1.7" rotation="78 167 245"></a-entity>
+        <a-entity gltf-model="#asteroids" position="409.4 -20 -125.5" scale="2.5 2.5 2.5" rotation="312 98 189"></a-entity>
+        <a-entity gltf-model="#asteroids" position="411.2 -20 -111.4" scale="1.6 1.6 1.6" rotation="189 234 67"></a-entity>
+        <a-entity gltf-model="#asteroids" position="412.8 -20 -97.2" scale="2.3 2.3 2.3" rotation="145 156 298"></a-entity>
+        <a-entity gltf-model="#asteroids" position="414.2 -20 -82.9" scale="1.9 1.9 1.9" rotation="267 89 178"></a-entity>
+        <a-entity gltf-model="#asteroids" position="415.4 -20 -68.5" scale="2.7 2.7 2.7" rotation="123 245 134"></a-entity>
+        <a-entity gltf-model="#asteroids" position="416.4 -20 -54.1" scale="1.3 1.3 1.3" rotation="298 178 89"></a-entity>
+        <a-entity gltf-model="#asteroids" position="417.2 -20 -39.6" scale="2.4 2.4 2.4" rotation="156 123 234"></a-entity>
+        <a-entity gltf-model="#asteroids" position="417.8 -20 -25.0" scale="1.8 1.8 1.8" rotation="89 278 167"></a-entity>
+        <a-entity gltf-model="#asteroids" position="418.2 -20 -10.4" scale="2.1 2.1 2.1" rotation="234 167 123"></a-entity>
+        <a-entity gltf-model="#asteroids" position="418.4 -20 4.2" scale="1.5 1.5 1.5" rotation="178 289 78"></a-entity>
+        <a-entity gltf-model="#asteroids" position="418.4 -20 18.8" scale="2.8 2.8 2.8" rotation="312 134 189"></a-entity>
+        <a-entity gltf-model="#asteroids" position="418.2 -20 33.4" scale="1.2 1.2 1.2" rotation="145 198 245"></a-entity>
+    </a-entity>
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 100000; easing: linear"><a-sphere src="#jupiter" radius="40" position="112.28 -20 -487.2" segments-height="100" animation="property: rotation; to: 0 360 0; loop: true; dur: 20000; easing: linear;"></a-sphere></a-entity>
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 150000; easing: linear"><a-sphere src="#saturn" radius="30" position="458.91 -20 416.92" segments-height="100" animation="property: rotation; to: 0 360 0; loop: true; dur: 25000; easing: linear;"></a-sphere></a-entity>
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 150000; easing: linear"><a-torus src="#saturn_ring" radius="3" scale="15 15 1" position="458.91 -20 416.92" rotation="90 0 0" segments-radial="100" segments-tubular="100"></a-torus></a-entity>
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 300000; easing: linear"><a-sphere src="#uranus" radius="25" position="-139.36 -20 -706.44" segments-height="100" animation="property: rotation; to: 360 0 0; loop: true; dur: 35000; easing: linear;"></a-sphere></a-entity>
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 600000; easing: linear"><a-sphere src="#neptune" radius="24" position="740.14 -20 -303.52" segments-height="100" animation="property: rotation; to: 0 360 0; loop: true; dur: 32000; easing: linear;"></a-sphere></a-entity>
+    <a-entity sound="src: #ambience; autoplay: true; loop: true; positional: false;"></a-entity>
+</a-scene>
+
+<footer>
+   Made by Lina aka luv1ina with <span class="heart"><3</span> | 
+      <a href="https://github.com/luv1ina" target="_blank" class="github-link">my GitHub</a>
+  </footer>
+</body>
+</html>
